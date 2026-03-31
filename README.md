@@ -12,16 +12,6 @@ Minimal RunPod serverless worker for Ollama. Passes the full request body to Oll
 - A [Docker Hub](https://hub.docker.com) account
 - A [RunPod](https://runpod.io) account with a Network Volume
 
-## Build & Push
-
-```bash
-docker login -u YOUR_DOCKERHUB_USERNAME
-
-docker build -t YOUR_DOCKERHUB_USERNAME/runpod-ollama:latest .
-
-docker push YOUR_DOCKERHUB_USERNAME/runpod-ollama:latest
-```
-
 ## RunPod Setup
 
 1. Create a **Network Volume** (recommended: 50GB+) — models are stored here and persist across cold starts

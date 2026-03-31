@@ -45,10 +45,14 @@ print("Ready", flush=True)
 
 async def handler(job):
     job_input = dict(job["input"])
-    route = job_input.pop("route", "/v1/chat/completions")
+    route  = job_input.pop("route",   "/v1/chat/completions")
+    method = job_input.pop("method",  "POST").upper()
 
     async with httpx.AsyncClient(timeout=180.0) as client:
-        resp = await client.post(f"{OLLAMA_BASE}{route}", json=job_input)
+        if method == "GET":
+            resp = await client.get(f"{OLLAMA_BASE}{route}")
+        else:
+            resp = await client.post(f"{OLLAMA_BASE}{route}", json=job_input)
         if resp.status_code != 200:
             raise Exception(f"HTTP {resp.status_code}: {resp.text}")
         return resp.json()

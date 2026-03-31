@@ -44,7 +44,8 @@
     {
       "name": "list_models",
       "input": {
-        "route": "/v1/models"
+        "route": "/v1/models",
+        "method": "GET"
       },
       "timeout": 60000
     }
