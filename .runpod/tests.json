@@ -1,0 +1,60 @@
+{
+  "tests": [
+    {
+      "name": "chat_completion",
+      "input": {
+        "route": "/v1/chat/completions",
+        "model": "qwen3.5:latest",
+        "messages": [
+          {"role": "user", "content": "Reply with one word: hello"}
+        ],
+        "think": false
+      },
+      "timeout": 300000
+    },
+    {
+      "name": "tool_calling",
+      "input": {
+        "route": "/v1/chat/completions",
+        "model": "qwen3.5:latest",
+        "messages": [
+          {"role": "user", "content": "What is 2+2? Use the calculator tool."}
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "calculator",
+              "description": "Perform a calculation",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "expression": {"type": "string", "description": "Math expression to evaluate"}
+                },
+                "required": ["expression"]
+              }
+            }
+          }
+        ],
+        "tool_choice": "auto",
+        "think": false
+      },
+      "timeout": 300000
+    },
+    {
+      "name": "list_models",
+      "input": {
+        "route": "/v1/models"
+      },
+      "timeout": 60000
+    }
+  ],
+  "config": {
+    "gpuTypeId": "NVIDIA GeForce RTX 4090",
+    "gpuCount": 1,
+    "env": [
+      {"key": "MODEL", "value": "qwen3.5:latest"}
+    ],
+    "allowedCudaVersions": ["12.4", "12.3", "12.2", "12.1", "12.0"]
+  }
+}

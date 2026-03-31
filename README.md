@@ -1,3 +1,5 @@
+[![Runpod](https://api.runpod.io/badge/bitbreakr/runpod-ollama)](https://console.runpod.io/hub/bitbreakr/runpod-ollama)
+
 # runpod-ollama
 
 Minimal RunPod serverless worker for Ollama. Passes the full request body to Ollama without filtering — supports `tools`, `tool_choice`, `think`, and any other Ollama parameter out of the box.
